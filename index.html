@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANALYTICS EDUCATORS | Learn Java, Python, ML & More</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: #05050f;
+            color: white;
+            overflow-x: hidden;
+        }
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Neon glow effects */
+        .neon-text {
+            text-shadow: 0 0 20px #67e8f9, 0 0 40px #67e8f9, 0 0 60px #c084fc;
+        }
+        .neon-button {
+            box-shadow: 0 0 25px #67e8f9, inset 0 0 15px #67e8f9;
+            transition: all 0.3s ease;
+        }
+        .neon-button:hover {
+            box-shadow: 0 0 40px #67e8f9, 0 0 60px #c084fc;
+            transform: translateY(-3px);
+        }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(103, 232, 249, 0.2);
+        }
+        
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+    <!-- ANIMATED TECH BACKGROUND -->
+    <canvas id="tech-canvas"></canvas>
+
+    <!-- NAVBAR -->
+    <nav class="bg-black/70 border-b border-cyan-500/30 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-gradient-to-br from-cyan-400 to-violet-500 rounded-2xl flex items-center justify-center text-3xl font-bold logo-font shadow-[0_0_25px_#67e8f9]">AE</div>
+                    <div class="logo-font">
+                        <span class="text-3xl font-semibold tracking-tighter text-white">ANALYTICS</span>
+                        <span class="text-3xl font-semibold tracking-tighter bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">EDUCATORS</span>
+                    </div>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-10 text-lg font-medium">
+                    <a href="#home" class="nav-link text-cyan-300 hover:text-white transition">Home</a>
+                    <a href="#courses" class="nav-link text-cyan-300 hover:text-white transition">Courses</a>
+                    <a href="#about" class="nav-link text-cyan-300 hover:text-white transition">About</a>
+                    <a href="#contact" class="nav-link text-cyan-300 hover:text-white transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:block neon-button px-8 py-3 bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-semibold rounded-3xl text-lg transition">
+                        Enroll Now
+                    </a>
+                    <button id="mobile-btn" class="md:hidden text-3xl text-cyan-300">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-cyan-500/30 py-8">
+            <div class="flex flex-col gap-8 px-8 text-2xl font-medium">
+                <a href="#home" class="mobile-link text-cyan-300">Home</a>
+                <a href="#courses" class="mobile-link text-cyan-300">Courses</a>
+                <a href="#about" class="mobile-link text-cyan-300">About</a>
+                <a href="#contact" class="mobile-link text-cyan-300">Contact</a>
+                <a href="#contact" class="mt-6 block text-center neon-button py-5 text-2xl font-bold bg-gradient-to-r from-cyan-500 to-violet-500 rounded-3xl">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 rounded-3xl border border-cyan-400/30 bg-black/40 text-cyan-400 text-sm font-medium tracking-widest">
+                        <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                        KOLKATA'S PREMIUM TECH ACADEMY
+                    </div>
+                    
+                    <h1 class="text-7xl md:text-8xl font-bold leading-none tracking-tighter mt-8 neon-text">
+                        MASTER THE FUTURE<br>
+                        <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">WITH CODE &amp; DATA</span>
+                    </h1>
+                    
+                    <p class="text-2xl text-cyan-100/90 mt-10 max-w-lg">
+                        Professional courses in Java • Python • ML • Excel Automation • Web Development • Uber Analytics<br>
+                        <span class="text-emerald-400 font-semibold">Live from Kolkata • 100% Placement Support</span>
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-5 mt-12">
+                        <a href="#courses" class="neon-button px-12 py-6 bg-gradient-to-r from-cyan-500 to-violet-500 font-bold text-2xl rounded-3xl flex items-center gap-4">
+                            Browse Courses
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="px-12 py-6 border-2 border-cyan-400/70 hover:border-cyan-400 text-xl font-semibold rounded-3xl transition">
+                            Free Counseling
+                        </a>
+                    </div>
+                    
+                    <div class="mt-16 flex items-center gap-12 text-sm">
+                        <div>
+                            <span class="text-5xl font-bold text-cyan-400">500+</span><br>
+                            <span class="text-cyan-100/70">Students Placed</span>
+                        </div>
+                        <div class="h-12 w-px bg-cyan-500/30"></div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-4">
+                                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-400 rounded-2xl border-2 border-black flex items-center justify-center text-xs">👨‍💻</div>
+                                <div class="w-9 h-9 bg-gradient-to-br from-fuchsia-400 to-cyan-400 rounded-2xl border-2 border-black flex items-center justify-center text-xs">📊</div>
+                            </div>
+                            <div class="text-emerald-400 font-medium">Next batch: 15 Mar 2026</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-violet-400/10 to-transparent rounded-[4rem] blur-3xl"></div>
+                    <img src="https://picsum.photos/id/1015/800/620" alt="Tech Classroom" class="rounded-3xl shadow-2xl border border-cyan-400/30">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-cyan-400/60 text-xs tracking-[4px]">
+            SCROLL TO EXPLORE
+            <div class="w-px h-12 bg-gradient-to-b from-cyan-400/30 to-transparent mt-3"></div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="text-cyan-400 font-bold tracking-[3px] text-sm mb-3">NEON-POWERED CURRICULUM</div>
+                <h2 class="text-6xl font-bold">Choose Your Future Path</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course cards (same as before but with neon styling) -->
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-8xl">☕</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Java Programming Mastery</h3>
+                            <p class="text-cyan-100/80">Core Java, OOP, Spring Boot, Microservices. Build real enterprise apps.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">8 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹6,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in Java! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-8xl">🐍</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Python for Data Analytics</h3>
+                            <p class="text-cyan-100/80">Pandas, NumPy, Visualization, Real-world projects.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">10 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹7,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in Python! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-8xl">🤖</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Machine Learning Mastery</h3>
+                            <p class="text-cyan-100/80">Scikit-learn, TensorFlow, Deployment, 5 major projects.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">12 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹12,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in ML! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-8xl">📊</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Excel Automation Mastery</h3>
+                            <p class="text-cyan-100/80">VBA, Power Query, Dashboards, Save 20 hrs/week.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">6 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹4,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in Excel! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center text-8xl">🌐</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Full-Stack Web Development</h3>
+                            <p class="text-cyan-100/80">React, Node.js, MongoDB, Portfolio of 6 projects.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">14 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹14,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in Web Dev! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-1">
+                    <div class="bg-zinc-950/90 rounded-3xl overflow-hidden h-full">
+                        <div class="h-56 bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center text-8xl">🚕</div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-3">Uber Analytics &amp; Optimization</h3>
+                            <p class="text-cyan-100/80">Real Uber datasets, Demand prediction, Dynamic pricing.</p>
+                            <div class="mt-8 flex justify-between items-end">
+                                <div>
+                                    <span class="text-emerald-400 text-xs">8 WEEKS</span>
+                                    <div class="text-3xl font-bold text-cyan-400">₹8,999</div>
+                                </div>
+                                <button onclick="alert('Enrolled in Uber Analytics! Our team will call you shortly on 9830413433')" 
+                                        class="neon-button px-8 py-4 bg-cyan-500 text-black font-bold rounded-3xl">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-black/60">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="text-violet-400 text-sm font-bold tracking-widest">EST. 2022 • KOLKATA</div>
+                    <h2 class="text-6xl font-bold mt-4 leading-tight">Learn from the best.<br>Work at the best.</h2>
+                    <p class="mt-10 text-xl text-cyan-100/80">
+                        500+ students placed in Google, Amazon, Uber, Swiggy, TCS &amp; more.<br>
+                        Small batches • Lifetime access • Real industry projects
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 text-center">
+                    <div class="glass p-8 rounded-3xl">
+                        <div class="text-6xl font-bold text-cyan-400">100%</div>
+                        <div class="mt-3 text-lg">Placement Support</div>
+                    </div>
+                    <div class="glass p-8 rounded-3xl">
+                        <div class="text-6xl font-bold text-cyan-400">50+</div>
+                        <div class="mt-3 text-lg">Live Projects</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="glass rounded-3xl p-12">
+                    <h2 class="text-5xl font-bold neon-text">Ready to level up?</h2>
+                    <p class="text-2xl text-cyan-100/80 mt-6">Fill the form — our counselor will call you in &lt;60 mins</p>
+                    
+                    <form id="contactForm" class="mt-12 space-y-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="text" id="name" placeholder="Full Name" required class="bg-black/70 border border-cyan-400/30 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                            <input type="tel" id="phone" placeholder="Phone" value="9830413433" required class="bg-black/70 border border-cyan-400/30 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                        </div>
+                        <input type="email" id="email" placeholder="Email" required class="w-full bg-black/70 border border-cyan-400/30 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                        
+                        <select id="course" required class="w-full bg-black/70 border border-cyan-400/30 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                            <option value="">Select Course</option>
+                            <option>Java Programming Mastery</option>
+                            <option>Python for Data Analytics</option>
+                            <option>Machine Learning Mastery</option>
+                            <option>Excel Automation Mastery</option>
+                            <option>Full-Stack Web Development</option>
+                            <option>Uber Analytics &amp; Optimization</option>
+                        </select>
+                        
+                        <button type="submit" class="neon-button w-full py-7 text-2xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl">GET CALL BACK NOW</button>
+                    </form>
+                </div>
+                
+                <div class="flex flex-col justify-center">
+                    <div class="text-6xl mb-6">📍</div>
+                    <div class="text-3xl font-medium">Salt Lake, Sector V</div>
+                    <div class="text-cyan-300 text-2xl">Kolkata, West Bengal</div>
+                    
+                    <div class="mt-16 space-y-8">
+                        <div>
+                            <div class="text-cyan-400 text-sm">CALL / WHATSAPP</div>
+                            <a href="tel:9830413433" class="text-5xl font-bold hover:text-cyan-300 transition">98304 13433</a>
+                        </div>
+                        <div>
+                            <div class="text-cyan-400 text-sm">EMAIL US</div>
+                            <a href="mailto:taxanadhya2@gmail.com" class="text-4xl font-medium hover:text-cyan-300 transition">taxanadhya2@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-6 text-center text-cyan-300/60 text-sm">
+            © 2026 ANALYTICS EDUCATORS • Made with 🔥 in Kolkata
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        
+        // MOBILE MENU
+        const mobileBtn = document.getElementById('mobile-btn')
+        const mobileMenu = document.getElementById('mobile-menu')
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden')
+            mobileBtn.innerHTML = mobileMenu.classList.contains('hidden') ? 
+                '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>'
+        })
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault()
+                document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' })
+                if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden')
+            })
+        })
+
+        // CONTACT FORM
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault()
+            const name = document.getElementById('name').value || 'Student'
+            alert(`Thank you ${name}!\n\nOur counselor will call you within 60 minutes on 9830413433\n\nEmail: taxanadhya2@gmail.com`)
+            this.reset()
+        })
+
+        // HIGH-LEVEL ANIMATED TECH BACKGROUND (Neon Particle Network)
+        const canvas = document.getElementById('tech-canvas')
+        const ctx = canvas.getContext('2d')
+        
+        let particles = []
+        let w, h
+        
+        function resize() {
+            w = canvas.width = window.innerWidth
+            h = canvas.height = window.innerHeight
+        }
+        
+        class Particle {
+            constructor() {
+                this.reset()
+            }
+            reset() {
+                this.x = Math.random() * w
+                this.y = Math.random() * h
+                this.vx = (Math.random() - 0.5) * 1.2
+                this.vy = (Math.random() - 0.5) * 1.2
+                this.size = Math.random() * 3.5 + 1.5
+                this.hue = Math.random() > 0.5 ? 180 : 270   // cyan or violet
+            }
+            update() {
+                this.x += this.vx
+                this.y += this.vy
+                
+                if (this.x < 0 || this.x > w) this.vx *= -1
+                if (this.y < 0 || this.y > h) this.vy *= -1
+            }
+            draw() {
+                ctx.save()
+                ctx.shadowBlur = 15
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 75%)`
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 85%)`
+                ctx.beginPath()
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
+                ctx.fill()
+                ctx.restore()
+            }
+        }
+        
+        function initParticles() {
+            particles = []
+            const count = Math.floor(Math.min(w * h / 9000, 180))
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle())
+            }
+        }
+        
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x
+                    const dy = particles[i].y - particles[j].y
+                    const dist = Math.sqrt(dx * dx + dy * dy)
+                    
+                    if (dist < 160) {
+                        ctx.strokeStyle = `hsla(${particles[i].hue}, 100%, 75%, ${1 - dist / 160})`
+                        ctx.lineWidth = 0.8
+                        ctx.shadowBlur = 8
+                        ctx.shadowColor = `hsl(${particles[i].hue}, 100%, 75%)`
+                        ctx.beginPath()
+                        ctx.moveTo(particles[i].x, particles[i].y)
+                        ctx.lineTo(particles[j].x, particles[j].y)
+                        ctx.stroke()
+                    }
+                }
+            }
+        }
+        
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 15, 0.12)'
+            ctx.fillRect(0, 0, w, h)
+            
+            particles.forEach(p => {
+                p.update()
+                p.draw()
+            })
+            
+            drawLines()
+            requestAnimationFrame(animate)
+        }
+        
+        window.addEventListener('resize', () => {
+            resize()
+            initParticles()
+        })
+        
+        // Initialize everything
+        resize()
+        initParticles()
+        animate()
+        
+        console.log('%c🚀 ANALYTICS EDUCATORS — Neon Tech Edition Loaded!', 'color:#67e8f9; font-size:16px; font-weight:700')
+    </script>
+</body>
+</html>
